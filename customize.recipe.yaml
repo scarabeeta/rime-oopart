@@ -10,6 +10,10 @@ recipe:
 
 install_files:
   - oopart.schema.yaml
+  - oopart.dict.yaml
+  - oopart_stroke.schema.yaml
+  - oopart_stroke.dict.yaml
+  - oopart_essay.txt
   - opencc/oopart_*.json
   - opencc/oopart_*.txt
 

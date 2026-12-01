@@ -4,7 +4,7 @@
 >
 > ——《呂氏春秋・察今》
 
-刻舟拼音是一套 [Rime](https://rime.im) 輸入方案，使用方法上與朙月拼音無異，但輸出**傳承字形**。
+刻舟拼音是一套 [Rime](https://rime.im) 輸入方案，打法與朙月拼音無異，但輸出**傳承字形**。
 
 舟行而劍不行，自然是一無所獲。印刷字形幾經整理後舊寫法沉入水底，時代早已走遠。明知其惑而樂此不疲，故名「刻舟」。
 
@@ -24,11 +24,11 @@
 | 刻舟 | 眞正的敎育，値得淸淸靜靜地硏究。他衹是吿訴我，時候還早，並且要先喝茶。我的目的是參加；年年春天，打字作電報。 |
 | 偏執 | 眞正的敎毓，値㝵淸淸竫竫地硏究。他衹是吿訴我，旹候還早，竝且要先欱荼。我的目旳是參加；秊秊萅天，朾字乍申報。 |
 
-方案、字典、用戶詞庫等都沿用朙月拼音，平日的打字習慣與詞頻不變，衹在出字前改換字形。
+拼寫規則、字典與詞頻取自朙月拼音，平日的打字習慣不變，衹在出字前改換字形。自 0.4 起刻舟拼音是獨立方案：字典、筆畫反查、標點與按鍵都隨方案自帶，不再引用朙月拼音或輸入法自帶的共享預設，上游如何改動都不影響它。
 
 ## 安裝
 
-需要先裝好朙月拼音（`luna_pinyin`）和五筆畫（`stroke`）。鼠鬚管、小狼毫自帶；Linux 一般隨 `rime-data` 或 `rime-luna-pinyin` 套件安裝。
+不需要另裝朙月拼音或五筆畫。簡化字開關用到 OpenCC 自帶的 `t2s.json`，各平臺的 Rime 都隨帶。
 
 用 Rime 的配方管理器[東風破](https://github.com/rime/plum)安裝：
 
@@ -52,7 +52,7 @@ rime-install scarabeeta/rime-oopart
 
 ### 手動安裝
 
-把 `oopart.schema.yaml` 與 `opencc/oopart_*` 複製到 Rime 用戶目錄（保留 `opencc/` 子目錄），再在 `default.custom.yaml` 加上：
+把 `oopart.schema.yaml`、`oopart.dict.yaml`、`oopart_stroke.schema.yaml`、`oopart_stroke.dict.yaml`、`oopart_essay.txt` 與 `opencc/oopart_*` 複製到 Rime 用戶目錄（保留 `opencc/` 子目錄），再在 `default.custom.yaml` 加上：
 
 ```yaml
 patch:
@@ -65,6 +65,8 @@ patch:
 ## 用法
 
 按 `` Ctrl+` `` 或 `F4` 喚出方案選單，選擇「刻舟拼音」。同一選單裏有「刻舟 → 偏執」一項，點按可以切換。
+
+開關：`Shift` 切換漢／A，`Ctrl+Shift+3` 全角／半角，`Ctrl+Shift+4` 傳承字形（䋣）／簡化字（簡）。筆畫反查以 `` ` `` 起頭（h 橫、s 豎、p 撇、n 點、z 折）。
 
 ## 偏執的分寸
 
@@ -98,7 +100,14 @@ patch:
 | [Unihan](https://www.unicode.org/charts/unihan.html) | 異體字關係 | Unicode License |
 | [漢語多功能字庫](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/)（香港中文大學） | 甲骨文、金文字形與字源的查證 | 引用 |
 
-朙月拼音的方案與字典出自 [rime-luna-pinyin](https://github.com/rime/rime-luna-pinyin)（LGPL-3.0），本倉庫僅引用，不收其文件。
+以下文件取自 Rime 官方數據，依 [LGPL-3.0](LICENSE.LGPL-3.0) 收入本倉庫，原署名保留在各文件開頭；以鼠鬚管 1.1.2 隨附的版本爲準，之後不再跟隨上游：
+
+| 文件 | 來源 | 許可 |
+|---|---|---|
+| `oopart.dict.yaml` | [rime-luna-pinyin](https://github.com/rime/rime-luna-pinyin) 的 `luna_pinyin.dict.yaml`（僅改名） | LGPL-3.0 |
+| `oopart_stroke.dict.yaml` | [rime-stroke](https://github.com/rime/rime-stroke) 的 `stroke.dict.yaml`（僅改名） | LGPL-3.0 |
+| `oopart_essay.txt` | [rime-essay](https://github.com/rime/rime-essay) 的 `essay.txt` | LGPL-3.0 |
+| `oopart.schema.yaml` 的拼寫、標點、按鍵部分 | 朙月拼音方案 0.30、[rime-prelude](https://github.com/rime/rime-prelude)（default、key_bindings、punctuation、symbols）與朙月拼音的 pinyin 拼寫規則，經 librime 展開 | LGPL-3.0 |
 
 ## 附言
 
